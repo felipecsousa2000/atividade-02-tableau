@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Material Didático - Tableau | Análise de Vendas 2</title>
+<style>
+body{
+font-family: Arial, Helvetica, sans-serif;
+margin:0;
+background:#f4f6fb;
+color:#333;
+line-height:1.6;
+}
+header{
+background:#243a8f;
+color:white;
+padding:40px 20px;
+text-align:center;
+}
+header h1{
+margin:0;
+font-size:32px;
+}
+header p{
+margin-top:10px;
+opacity:0.9;
+}
+.container{
+max-width:1100px;
+margin:auto;
+padding:30px 20px;
+}
+.section{
+background:white;
+padding:25px;
+margin-bottom:25px;
+border-radius:10px;
+box-shadow:0 6px 14px rgba(0,0,0,0.08);
+}
+.section h2{
+margin-top:0;
+color:#243a8f;
+}
+.step{
+background:#eef2ff;
+padding:15px;
+border-left:5px solid #243a8f;
+margin:10px 0;
+border-radius:6px;
+}
+ul{
+padding-left:20px;
+}
+.code{
+background:#f1f1f1;
+padding:12px;
+border-radius:6px;
+font-family:monospace;
+margin:10px 0;
+}
+.questions{
+background:#fff7e6;
+padding:20px;
+border-radius:10px;
+border-left:5px solid #f2a900;
+}
+footer{
+background:#243a8f;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:40px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Material Didático - Tableau</h1>
+<p>Atividade Prática: Análise de Dados de Vendas 2</p>
+</header>
+
+<div class="container">
+
+<div class="section">
+<h2>Objetivo da Atividade</h2>
+<p>Nesta atividade os alunos irão utilizar o <strong>Tableau</strong> para analisar uma base de dados de vendas. O objetivo é desenvolver habilidades de <strong>visualização de dados, criação de campos calculados, construção de dashboards e análise de indicadores</strong>.</p>
+</div>
+
+<div class="section">
+<h2>1° Aba - Vendas por Cidade</h2>
+<div class="step">Criar um gráfico de barras horizontais para analisar as vendas por cidade.</div>
+<ul>
+<li><strong>Colunas:</strong> SUM(Vendas)</li>
+<li><strong>Linhas:</strong> Cidade</li>
+<li>Ordenar da maior venda para a menor</li>
+<li>Ativar rótulos de dados</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>2° Aba - Lucro por Estado</h2>
+<div class="step">Criar um gráfico de barras horizontais mostrando o lucro por estado.</div>
+<ul>
+<li><strong>Colunas:</strong> SUM(Lucro)</li>
+<li><strong>Linhas:</strong> Estado</li>
+<li>Adicionar lucro em rótulo</li>
+<li>Utilizar cores para facilitar a visualização</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>3° Aba - Mapa de Vendas</h2>
+<div class="step">Criar um mapa geográfico utilizando os estados do Brasil.</div>
+<ul>
+<li>Definir País como função geográfica</li>
+<li>Criar filtro por País</li>
+<li>Adicionar Estado no mapa</li>
+<li>Usar vendas no campo de cor</li>
+<li>Mostrar vendas no rótulo</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>4° Aba - Campo Calculado</h2>
+<p>Criar um campo chamado <strong>Margem de Lucro</strong>.</p>
+
+<div class="code">
+SUM([Lucro (R$)]) / SUM([Vendas (R$)])
+</div>
+
+<p>Depois formatar o resultado como <strong>porcentagem</strong>.</p>
+</div>
+
+<div class="section">
+<h2>5° Aba - Margem de Lucro por Estado</h2>
+<div class="step">Criar um gráfico para analisar a margem de lucro por estado.</div>
+<ul>
+<li><strong>Colunas:</strong> Margem de Lucro</li>
+<li><strong>Linhas:</strong> Estado</li>
+<li>Ordenar do maior para o menor</li>
+<li>Exibir valores no rótulo</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>6° Aba - Tabela Resumo</h2>
+<p>Criar indicadores para análise de vendas.</p>
+
+<p><strong>Número de clientes</strong></p>
+<div class="code">COUNTD([ID do Cliente])</div>
+
+<p><strong>Número de compras</strong></p>
+<div class="code">COUNTD([ID de Compra])</div>
+
+<p><strong>Ticket médio</strong></p>
+<div class="code">SUM([Vendas (R$)]) / COUNTD([ID de Compra])</div>
+</div>
+
+<div class="section">
+<h2>7° Aba - Criação da Dashboard</h2>
+<div class="step">Criar um painel reunindo as principais análises.</div>
+
+<ul>
+<li>Adicionar: Vendas por Cidade</li>
+<li>Adicionar: Mapa de Vendas</li>
+<li>Adicionar: Margem de Lucro por Estado</li>
+<li>Adicionar: Tabela Resumo</li>
+</ul>
+
+<p><strong>Título da Dashboard</strong></p>
+<div class="code">Análise de Dados de Vendas 2</div>
+
+<p>Criar filtros para:</p>
+<ul>
+<li>Data</li>
+<li>Estado</li>
+</ul>
+</div>
+
+<div class="questions">
+<h2>Perguntas de Análise</h2>
+<ol>
+<li>Qual cidade possui maior volume de vendas?</li>
+<li>Qual estado apresenta maior lucro?</li>
+<li>Existe algum estado com alta venda e baixa margem de lucro?</li>
+<li>Qual é o ticket médio das vendas?</li>
+<li>Em quais anos ocorreram mais vendas?</li>
+</ol>
+</div>
+
+</div>
+
+<footer>
+<p>Material Didático | Visualização de Dados com Tableau</p>
+</footer>
+
+</body>
+</html>
